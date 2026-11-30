@@ -1,34 +1,70 @@
-import Boton from "@/components/Boton"
-import TarjetaPadre from "@/components/TarjetaPadre"
-import { StyleSheet, Text, View } from "react-native"
+import React, { useState } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+const PRECIO = 18000;
 
+export default function Inicio() {
+  const [cantidad, setCantidad] = useState(0);
 
+  return (
+    <View style={styles.container}>
+      <Text style={styles.titulo}>App Sena</Text>
 
-const inicio = ()=>{
-  return(
-    <View style={estilos.contenedor}>
-      <Text style={estilos.titulo}>
-        App Sena
-      </Text>
+      <View style={styles.card}>
+        <Text style={styles.nombreProducto}>Producto</Text>
+        <Text style={styles.precio}>$ {PRECIO} COP</Text>
 
-      <TarjetaPadre>
-        <Boton></Boton>
-      </TarjetaPadre>
+        <View style={styles.controles}>
+          <TouchableOpacity
+            style={styles.boton}
+            onPress={() => setCantidad(Math.max(0, cantidad - 1))}
+          >
+            <Text style={styles.textoBoton}>-</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.cantidadTexto}>{cantidad}</Text>
+
+          <TouchableOpacity
+            style={styles.boton}
+            onPress={() => setCantidad(cantidad + 1)}
+          >
+            <Text style={styles.textoBoton}>+</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
     </View>
-  )
+  );
 }
 
-export default inicio
-
-const estilos = StyleSheet.create({
-  titulo:{
-    Color: "#fd0909",
-    fontSize: 30,
-  },
-  contenedor:{
+const styles = StyleSheet.create({
+  container: {
     flex: 1,
-    alignItems: "center", 
-    justifyContent: "center"
-  }
-})
+    backgroundColor: "#f5f5f5",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
+    paddingTop: 100,
+  },
+  titulo: { fontSize: 24, fontWeight: "bold", marginBottom: 20, color: "#333" },
+  card: {
+    backgroundColor: "#fff",
+    padding: 20,
+    borderRadius: 10,
+    width: "100%",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    elevation: 3,
+  },
+  nombreProducto: { fontSize: 18, fontWeight: "600", marginBottom: 5 },
+  precio: { fontSize: 16, color: "#666", marginBottom: 15 },
+  controles: { flexDirection: "row", alignItems: "center", gap: 15 },
+  boton: {
+    backgroundColor: "#2e7d32",
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 5,
+  },
+  textoBoton: { color: "#fff", fontSize: 18, fontWeight: "bold" },
+  cantidadTexto: { fontSize: 18, fontWeight: "bold", marginHorizontal: 10 },
+});
