@@ -1,32 +1,31 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-const PRECIO = 18000;
-
 export default function Inicio() {
-  const [cantidad, setCantidad] = useState(0);
+  const [numero, setNumero] = useState(0);
 
   return (
     <View style={styles.container}>
       <Text style={styles.titulo}>App Sena</Text>
 
       <View style={styles.card}>
-        <Text style={styles.nombreProducto}>Producto</Text>
-        <Text style={styles.precio}>$ {PRECIO} COP</Text>
-
         <View style={styles.controles}>
           <TouchableOpacity
             style={styles.boton}
-            onPress={() => setCantidad(Math.max(0, cantidad - 1))}
+            accessibilityRole="button"
+            accessibilityLabel="Restar uno"
+            onPress={() => setNumero(numero - 1)}
           >
             <Text style={styles.textoBoton}>-</Text>
           </TouchableOpacity>
 
-          <Text style={styles.cantidadTexto}>{cantidad}</Text>
+          <Text style={styles.cantidadTexto}>{numero}</Text>
 
           <TouchableOpacity
             style={styles.boton}
-            onPress={() => setCantidad(cantidad + 1)}
+            accessibilityRole="button"
+            accessibilityLabel="Sumar uno"
+            onPress={() => setNumero(numero + 1)}
           >
             <Text style={styles.textoBoton}>+</Text>
           </TouchableOpacity>
@@ -39,32 +38,42 @@ export default function Inicio() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#f3f6f4",
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
-    paddingTop: 100,
   },
-  titulo: { fontSize: 24, fontWeight: "bold", marginBottom: 20, color: "#333" },
+  titulo: {
+    fontSize: 28,
+    fontWeight: "bold",
+    marginBottom: 24,
+    color: "#000000",
+  },
   card: {
     backgroundColor: "#fff",
-    padding: 20,
-    borderRadius: 10,
+    padding: 28,
+    borderRadius: 16,
     width: "100%",
     alignItems: "center",
     shadowColor: "#000",
     shadowOpacity: 0.1,
     elevation: 3,
   },
-  nombreProducto: { fontSize: 18, fontWeight: "600", marginBottom: 5 },
-  precio: { fontSize: 16, color: "#666", marginBottom: 15 },
-  controles: { flexDirection: "row", alignItems: "center", gap: 15 },
+  controles: { flexDirection: "row", alignItems: "center", gap: 24 },
   boton: {
     backgroundColor: "#2e7d32",
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    borderRadius: 5,
+    width: 52,
+    height: 52,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 12,
   },
-  textoBoton: { color: "#fff", fontSize: 18, fontWeight: "bold" },
-  cantidadTexto: { fontSize: 18, fontWeight: "bold", marginHorizontal: 10 },
+  textoBoton: { color: "#fff", fontSize: 28, fontWeight: "bold" },
+  cantidadTexto: {
+    minWidth: 72,
+    textAlign: "center",
+    fontSize: 36,
+    fontWeight: "bold",
+    color: "#26352a",
+  },
 });
